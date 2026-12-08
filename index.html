@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7ef"><title>金榜来信 · 高考抽卡</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="src/game/home.css"><link rel="stylesheet" href="src/game/cards.css">
+  <script>if(new URLSearchParams(location.search).has('rarity')) location.replace('universities.html'+location.search)</script>
+</head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M3 5q4.5-1 9 1.5Q16.5 4 21 5v14q-4.5-1-9 1.5Q7.5 18 3 19zM12 7v13"/></symbol>
+  <symbol id="cards" viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="m6 7-3 1 2 13 10-1M11 8h6m-6 3h4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="m11 3 2.5 6.5L20 12l-6.5 2.5L11 21l-2.5-6.5L2 12l6.5-2.5zM19 2v5m-2.5-2.5h5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="rule" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 0 1 5.3 0c0 2-2.8 2.1-2.8 4m0 3h.01"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 12v5q6 4 12 0v-5m4-3v7"/></symbol>
+</defs></svg>
+<header class="sitebar"><div class="shell bar-inner">
+  <a href="./" class="brand"><i class="seal">录</i>高考抽卡</a>
+  <nav class="toplinks" aria-label="主导航"><span class="current">开包大厅</span><a href="universities.html"><svg><use href="#book"/></svg>高校图鉴</a></nav>
+</div></header>
+<main class="shell">
+  <div class="stage">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="intro"><div class="season"><span></span>2026 高校收藏季</div><h1>金榜来信</h1><p>拆开卡包，揭晓你的模拟录取。</p>
+    <button id="choose" class="text-button" disabled><svg><use href="#pin"/></svg><span id="regionLabel">选择高考地区</span><svg class="tiny"><use href="#chev"/></svg></button></div>
+    <div class="opening">
+      <div id="progress" class="progress" aria-live="polite"><b id="level">Lv.1</b><span class="dots"></span></div>
+      <div id="packetStage" class="packet-stage"><div class="ground"></div><div id="packet" class="packet" role="img" aria-label="深红色金榜来信高校收藏卡包"><div class="edge top"></div><div class="pocket-glow"></div><div class="cardback">录</div><div class="foil"><div class="pack-front"><img class="building" src="public/art/academy.svg" alt=""></div></div><div class="edge bottom"></div></div></div>
+      <div class="actions"><button id="draw" class="primary" disabled><svg><use href="#spark"/></svg>抽卡</button><button id="ten" class="secondary" disabled>十连抽</button></div>
+    </div>
+    <aside class="pool"><div class="pool-top"><svg><use href="#cards"/></svg><h2>本期卡池</h2></div><ul id="poolList"></ul><a class="pool-link" href="universities.html">浏览高校图鉴 <span>↗</span></a></aside>
+  </div>
+  <div class="under-stage"><button class="gallery-entry" id="gallery" disabled><span class="gallery-icon"><svg><use href="#cards"/></svg></span><span><b>我的藏馆</b><small id="collected">已收藏 0 张</small></span><svg class="arrow"><use href="#chev"/></svg></button><button id="rules" class="text-button" disabled><svg><use href="#rule"/></svg>抽卡规则</button></div>
+  <p class="footnote">本游戏为娱乐模拟，与真实录取无关，非官方出品。</p>
+</main>
+<dialog id="picker" class="panel" aria-labelledby="pickerTitle">
+  <div class="panel-head"><h2 id="pickerTitle">选择高考地区</h2><button class="close" aria-label="关闭" data-close>×</button></div>
+  <input id="provinceSearch" type="search" placeholder="搜索省份或拼音" aria-label="搜索省份或拼音">
+  <div id="provinceList" class="region-list" aria-label="省份"></div>
+  <div id="profileInfo"></div><button id="accept" class="primary">确认并开包</button>
+</dialog>
+<dialog id="rulesPanel" class="panel" aria-labelledby="rulesTitle"><div class="panel-head"><h2 id="rulesTitle">抽卡规则</h2><button class="close" aria-label="关闭" data-close>×</button></div><div id="ruleContent"></div></dialog>
+<dialog id="reveal" class="reveal" aria-label="录取卡揭晓"><div class="reveal-layout"><div id="motto" hidden></div><div id="resultArea"><div id="drawLabel" aria-live="polite"></div><div id="resultCard"></div><button class="primary" id="collect">确认收卡</button><div id="rankDetail"></div></div><div class="reveal-target"><svg><use href="#cards"/></svg>我的藏馆 <span id="targetCount"></span></div></div></dialog>
+<p id="notice" class="notice" role="status" hidden></p>
+<noscript>请启用 JavaScript 以打开卡包。</noscript>
+<script type="module" src="src/game/home.js"></script></body></html>
